@@ -1,17 +1,12 @@
 class Solution {
-    int climb(int n, unordered_map<int, int>& memo) {
-        if (n == 0 || n == 1) {
-            return 1;
-        }
-        if (memo.find(n) == memo.end()) {
-            memo[n] = climb(n - 1, memo) + climb(n - 2, memo);
-        }
-        return memo[n];
-    }
-
 public:
     int climbStairs(int n) {
-        unordered_map<int, int> memo;
-        return climb(n, memo);
+        if (n==0 || n==1) return 1;
+        vector<int> arr(n+1);
+        arr[0]=arr[1]=1;
+        for (int i=2; i<=n; i++){
+            arr[i]= arr[i-1]+ arr[i-2];
+        }
+        return arr[n];
     }
 };
